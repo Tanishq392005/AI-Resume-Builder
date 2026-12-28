@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resume History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/history.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>AI Resume Builder</h1>
+
+    <nav>
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('preview', id=resume.id) }}">
+            Resume
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </nav>
+
+</header>
+
+<div class="history-container">
+
+    <div class="history-title">
+
+        <h1>
+            📚 Resume Version History
+        </h1>
+
+        <p>
+
+            Every time you edit your resume,
+            a new version is automatically saved.
+
+        </p>
+
+    </div>
+
+    <div class="current-version">
+
+        <h2>
+
+            Current Resume
+
+        </h2>
+
+        <div class="current-card">
+
+            <h3>
+
+                {{ resume.full_name }}
+
+            </h3>
+
+            <p>
+
+                Version {{ resume.version }}
+
+            </p>
+
+            <a href="{{ url_for('preview', id=resume.id) }}">
+
+                <button>
+
+                    View Current Resume
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="history-list">
+
+        <h2>
+
+            Previous Versions
+
+        </h2>
+
+        {% if history %}
+
+            {% for item in history %}
+
+            <div class="history-card">
+
+                <div class="history-header">
+
+                    <div>
+
+                        <h3>
+
+                            Version {{ item.version }}
+
+                        </h3>
+
+                        <small>
+
+                            {{ item.created_at }}
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="history-section">
+
+                    <h4>Professional Summary</h4>
+
+                    <p>
+
+                        {{ item.summary }}
+
+                    </p>
+
+                </div>
+
+                <div class="history-section">
+
+                    <h4>Skills</h4>
+
+                    <p>
+
+                        {{ item.skills }}
+
+                    </p>
+
+                </div>
+
+                <div class="history-section">
+
+                    <h4>Projects</h4>
+
+                    <p>
+
+                        {{ item.projects }}
+
+                    </p>
+
+                </div>
+
+                <div class="history-section">
+
+                    <h4>Experience</h4>
+
+                    <p>
+
+                        {{ item.experience }}
+
+                    </p>
+
+                </div>
+
+                <div class="history-buttons">
+
+                    <a href="{{ url_for('restore_resume', history_id=item.id) }}">
+
+                        <button class="restore-btn">
+
+                            Restore This Version
+
+                        </button>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+        <div class="empty-history">
+
+            <h2>
+
+                No Previous Versions
+
+            </h2>
+
+            <p>
+
+                Edit your resume to create version history.
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="bottom-buttons">
+
+        <a href="{{ url_for('preview', id=resume.id) }}">
+
+            <button>
+
+                ← Back to Resume
+
+            </button>
+
+        </a>
+
+        <a href="{{ url_for('dashboard') }}">
+
+            <button>
+
+                Dashboard
+
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

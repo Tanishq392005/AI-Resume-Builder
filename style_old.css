@@ -1,0 +1,353 @@
+/* ================================
+   AI Resume Builder
+   Common Global Styles
+================================ */
+
+
+/* ---------- Reset ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f7fb;
+    color: #333;
+    min-height: 100vh;
+}
+
+
+/* ---------- Links ---------- */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+
+    width: 100%;
+    height: 70px;
+
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 50px;
+
+    color: white;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+
+.navbar .logo {
+
+    font-size: 26px;
+    font-weight: 700;
+}
+
+
+.navbar ul {
+
+    list-style: none;
+
+    display: flex;
+    gap: 30px;
+}
+
+
+.navbar ul li a {
+
+    color: white;
+
+    font-size: 16px;
+
+    transition: 0.3s;
+}
+
+
+.navbar ul li a:hover {
+
+    opacity: 0.8;
+
+}
+
+
+
+/* ---------- Main Container ---------- */
+
+
+.container {
+
+    width: 90%;
+    max-width: 1200px;
+
+    margin: 40px auto;
+
+}
+
+
+
+/* ---------- Buttons ---------- */
+
+
+.btn {
+
+    display: inline-block;
+
+    padding: 12px 25px;
+
+    border-radius: 8px;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+
+}
+
+
+.btn-primary {
+
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+    color:white;
+
+}
+
+
+.btn-primary:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+    0 8px 20px rgba(102,126,234,0.4);
+
+}
+
+
+
+.btn-danger {
+
+    background:#e74c3c;
+
+    color:white;
+
+}
+
+
+.btn-danger:hover {
+
+    background:#c0392b;
+
+}
+
+
+
+
+/* ---------- Cards ---------- */
+
+
+.card {
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.08);
+
+}
+
+
+
+/* ---------- Headings ---------- */
+
+
+h1 {
+
+    font-size:35px;
+
+    color:#333;
+
+}
+
+
+h2 {
+
+    font-size:28px;
+
+    margin-bottom:20px;
+
+}
+
+
+h3 {
+
+    font-size:22px;
+
+}
+
+
+
+/* ---------- Forms ---------- */
+
+
+input,
+textarea,
+select {
+
+
+    width:100%;
+
+    padding:13px;
+
+    margin:10px 0 20px;
+
+    border:1px solid #ddd;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+    outline:none;
+
+    transition:0.3s;
+
+}
+
+
+input:focus,
+textarea:focus,
+select:focus {
+
+
+    border-color:#667eea;
+
+    box-shadow:
+    0 0 8px rgba(102,126,234,0.3);
+
+}
+
+
+
+label {
+
+    font-weight:600;
+
+    color:#444;
+
+}
+
+
+
+
+/* ---------- Flash Messages ---------- */
+
+
+.alert {
+
+    padding:15px;
+
+    border-radius:8px;
+
+    margin-bottom:20px;
+
+}
+
+
+.alert-success {
+
+    background:#d4edda;
+
+    color:#155724;
+
+}
+
+
+.alert-danger {
+
+    background:#f8d7da;
+
+    color:#721c24;
+
+}
+
+
+
+/* ---------- Footer ---------- */
+
+
+footer {
+
+    text-align:center;
+
+    padding:20px;
+
+    margin-top:50px;
+
+    color:#777;
+
+}
+
+
+
+/* ---------- Loading Animation ---------- */
+
+
+.loader {
+
+    width:40px;
+
+    height:40px;
+
+    border:5px solid #ddd;
+
+    border-top:5px solid #667eea;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+}
+
+
+@keyframes spin {
+
+    100% {
+
+        transform:rotate(360deg);
+
+    }
+
+}

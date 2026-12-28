@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ resume.full_name }} | Portfolio</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/portfolio.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <h2>AI Portfolio</h2>
+
+    </div>
+
+    <nav>
+
+        <a href="#hero">Home</a>
+
+        <a href="#about">About</a>
+
+        <a href="#skills">Skills</a>
+
+        <a href="#projects">Projects</a>
+
+        <a href="#experience">Experience</a>
+
+        <a href="#education">Education</a>
+
+        <a href="#contact">Contact</a>
+
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+    </nav>
+
+</header>
+
+<!-- ===================================== -->
+<!-- HERO SECTION -->
+<!-- ===================================== -->
+
+<section class="hero" id="hero">
+
+    <div class="hero-left">
+
+        {% if resume.profile_photo %}
+
+        <img
+            src="{{ url_for('static', filename='uploads/' + resume.profile_photo) }}"
+            class="profile-photo">
+
+        {% else %}
+
+        <img
+            src="{{ url_for('static', filename='images/default-profile.png') }}"
+            class="profile-photo">
+
+        {% endif %}
+
+    </div>
+
+    <div class="hero-right">
+
+        <h1>
+
+            {{ portfolio.name if portfolio else resume.full_name }}
+
+        </h1>
+
+        <h2>
+
+            {{ portfolio.title if portfolio else "Python Developer" }}
+
+        </h2>
+
+        <p>
+
+            {{ resume.summary }}
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('download_pdf', id=resume.id) }}"
+               class="btn primary">
+
+                <i class="fa-solid fa-file-arrow-down"></i>
+
+                Download Resume
+
+            </a>
+
+            <a href="{{ url_for('preview', id=resume.id) }}"
+               class="btn secondary">
+
+                <i class="fa-solid fa-eye"></i>
+
+                Resume Preview
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- ABOUT -->
+<!-- ===================================== -->
+
+<section id="about" class="section">
+
+    <h2 class="section-title">
+
+        About Me
+
+    </h2>
+
+    <div class="card">
+
+        <p>
+
+            {% if portfolio.about %}
+
+                {{ portfolio.about }}
+
+            {% else %}
+
+                {{ resume.summary }}
+
+            {% endif %}
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- SKILLS -->
+<!-- ===================================== -->
+
+<section id="skills" class="section">
+
+    <h2 class="section-title">
+
+        Technical Skills
+
+    </h2>
+
+    <div class="skills-grid">
+
+        {% for skill in resume.skills.split(',') %}
+
+        <div class="skill-card">
+
+            <i class="fa-solid fa-code"></i>
+
+            <span>{{ skill.strip() }}</span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- PROJECTS -->
+<!-- ===================================== -->
+
+<section id="projects" class="section">
+
+    <h2 class="section-title">
+
+        Projects
+
+    </h2>
+
+    <div class="project-card">
+
+        <i class="fa-solid fa-laptop-code"></i>
+
+        <h3>
+
+            Featured Project
+
+        </h3>
+
+        <p>
+
+            {{ resume.projects }}
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- EXPERIENCE -->
+<!-- ===================================== -->
+
+<section id="experience" class="section">
+
+    <h2 class="section-title">
+
+        Experience
+
+    </h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <h3>
+
+                Professional Experience
+
+            </h3>
+
+            <p>
+
+                {{ resume.experience }}
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- EDUCATION -->
+<!-- ===================================== -->
+
+<section id="education" class="section">
+
+    <h2 class="section-title">
+
+        Education
+
+    </h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <h3>
+
+                Academic Qualification
+
+            </h3>
+
+            <p>
+
+                {{ resume.education }}
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- CONTACT -->
+<!-- ===================================== -->
+
+<section id="contact" class="section">
+
+    <h2 class="section-title">
+
+        Contact
+
+    </h2>
+
+    <div class="contact-card">
+
+        <p>
+
+            <i class="fa-solid fa-envelope"></i>
+
+            {{ resume.email }}
+
+        </p>
+
+        <p>
+
+            <i class="fa-solid fa-user"></i>
+
+            {{ resume.full_name }}
+
+        </p>
+
+        <div class="contact-buttons">
+
+            <a href="mailto:{{ resume.email }}"
+               class="btn primary">
+
+                Email Me
+
+            </a>
+
+            <a href="{{ url_for('download_pdf', id=resume.id) }}"
+               class="btn secondary">
+
+                Download Resume
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- FOOTER -->
+<!-- ===================================== -->
+
+<footer>
+
+    <p>
+
+        © 2026 AI Resume Builder Portfolio
+
+    </p>
+
+    <p>
+
+        Designed with ❤️ using Flask + Gemini AI
+
+    </p>
+
+</footer>
+
+<!-- Scroll to Top Button -->
+
+<button id="topBtn" title="Go to top">
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+<script>
+
+const topBtn = document.getElementById("topBtn");
+
+window.onscroll = function () {
+
+    if (
+        document.body.scrollTop > 200 ||
+        document.documentElement.scrollTop > 200
+    ) {
+
+        topBtn.style.display = "block";
+
+    } else {
+
+        topBtn.style.display = "none";
+
+    }
+
+};
+
+topBtn.onclick = function () {
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+};
+
+// Smooth Navigation
+
+document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+
+    anchor.addEventListener("click", function (e) {
+
+        e.preventDefault();
+
+        document.querySelector(this.getAttribute("href")).scrollIntoView({
+
+            behavior: "smooth"
+
+        });
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Resume</title>
+
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/create_resume.css') }}">
+
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>
+AI Resume Builder
+</h1>
+
+
+<nav>
+
+<a href="{{ url_for('dashboard') }}">
+Dashboard
+</a>
+
+
+<a href="{{ url_for('create_resume') }}">
+Create Resume
+</a>
+
+
+<a href="{{ url_for('logout') }}">
+Logout
+</a>
+
+
+</nav>
+
+</header>
+
+
+
+
+
+<div class="resume-form">
+
+
+<h2>
+Create Your Professional Resume
+</h2>
+
+
+<p class="subtitle">
+
+Fill in your information below.
+
+Our AI will improve your resume and analyze it.
+
+</p>
+
+
+
+
+
+<form method="POST"
+action="{{ url_for('create_resume') }}"
+enctype="multipart/form-data">
+
+
+
+
+
+
+<!-- =========================
+Profile Photo
+========================= -->
+
+
+<div class="form-section">
+
+
+<h3>
+Profile Photo
+</h3>
+
+
+<label>
+Upload Photo
+</label>
+
+
+<input type="file"
+name="profile_photo"
+accept="image/*">
+
+
+<p class="ai-note">
+
+Adding a professional photo improves your resume profile.
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+<!-- =========================
+Personal Information
+========================= -->
+
+
+<div class="form-section">
+
+
+<h3>
+Personal Information
+</h3>
+
+
+<label>
+Full Name
+</label>
+
+
+<input type="text"
+name="name"
+placeholder="Enter your full name"
+required>
+
+
+
+
+<label>
+Email
+</label>
+
+
+<input type="email"
+name="email"
+placeholder="Enter your email"
+required>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- =========================
+Resume Content
+========================= -->
+
+
+<div class="form-section">
+
+
+<h3>
+Professional Summary
+</h3>
+
+
+<textarea
+name="summary"
+placeholder="Write your career summary"
+required></textarea>
+
+
+
+<label>
+Education
+</label>
+
+
+<textarea
+name="education"
+placeholder="Enter your education details"
+required></textarea>
+
+
+
+
+<label>
+Skills
+</label>
+
+
+<textarea
+name="skills"
+placeholder="Example: Python, Flask, HTML, CSS, JavaScript"
+required></textarea>
+
+
+
+
+
+<label>
+Projects
+</label>
+
+
+<textarea
+name="projects"
+placeholder="Describe your projects"
+required></textarea>
+
+
+
+
+<label>
+Experience
+</label>
+
+
+<textarea
+name="experience"
+placeholder="Enter your work experience or internship details">
+</textarea>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- =========================
+AI Job Matching
+========================= -->
+
+
+<div class="form-section">
+
+
+<h3>
+AI Job Matching
+</h3>
+
+
+
+<p class="ai-note">
+
+Paste the job description. AI will compare your resume with the job requirements and provide a match score.
+
+</p>
+
+
+
+<label>
+Job Description
+</label>
+
+
+<textarea
+name="job_description"
+placeholder="Paste the job description here..."></textarea>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- =========================
+Templates
+========================= -->
+
+
+<div class="form-section">
+
+
+<h3>
+Choose Resume Template
+</h3>
+
+
+
+<div class="template-options">
+
+
+
+
+
+<label class="template-card">
+
+
+<input type="radio"
+name="template"
+value="modern"
+checked>
+
+
+<h4>
+Modern
+</h4>
+
+
+<p>
+Clean and attractive design.
+</p>
+
+
+</label>
+
+
+
+
+
+<label class="template-card">
+
+
+<input type="radio"
+name="template"
+value="professional">
+
+
+<h4>
+Professional
+</h4>
+
+
+<p>
+Best for corporate jobs.
+</p>
+
+
+</label>
+
+
+
+
+
+
+<label class="template-card">
+
+
+<input type="radio"
+name="template"
+value="minimal">
+
+
+<h4>
+Minimal
+</h4>
+
+
+<p>
+Simple ATS-friendly format.
+</p>
+
+
+</label>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<button type="submit"
+class="generate-btn">
+
+
+🤖 Generate AI Resume
+
+
+</button>
+
+
+
+
+</form>
+
+
+
+</div>
+
+
+
+
+</body>
+
+</html>

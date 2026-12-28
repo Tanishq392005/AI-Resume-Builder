@@ -1,0 +1,386 @@
+/* ==========================================
+   AI Resume Builder
+   Resume History CSS
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ==========================================
+   Container
+========================================== */
+
+.history-container{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:40px auto;
+
+}
+
+/* ==========================================
+   Page Title
+========================================== */
+
+.history-title{
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+}
+
+.history-title h1{
+
+    font-size:40px;
+
+    color:#4f46e5;
+
+    margin-bottom:10px;
+
+}
+
+.history-title p{
+
+    color:#666;
+
+    font-size:18px;
+
+}
+
+/* ==========================================
+   Current Resume
+========================================== */
+
+.current-version{
+
+    margin-bottom:40px;
+
+}
+
+.current-version h2{
+
+    color:#333;
+
+    margin-bottom:20px;
+
+}
+
+.current-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+    border-left:8px solid #4f46e5;
+
+}
+
+.current-card h3{
+
+    font-size:28px;
+
+    margin-bottom:10px;
+
+}
+
+.current-card p{
+
+    color:#666;
+
+    margin-bottom:20px;
+
+}
+
+.current-card button{
+
+    background:#4f46e5;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 24px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.current-card button:hover{
+
+    background:#4338ca;
+
+    transform:translateY(-2px);
+
+}
+
+/* ==========================================
+   Previous Versions
+========================================== */
+
+.history-list h2{
+
+    margin-bottom:25px;
+
+    color:#333;
+
+}
+
+.history-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    margin-bottom:30px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.history-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 15px 35px rgba(79,70,229,.18);
+
+}
+
+.history-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+    padding-bottom:15px;
+
+    border-bottom:2px solid #eee;
+
+}
+
+.history-header h3{
+
+    color:#4f46e5;
+
+    font-size:26px;
+
+}
+
+.history-header small{
+
+    color:#888;
+
+    font-size:14px;
+
+}
+
+/* ==========================================
+   Sections
+========================================== */
+
+.history-section{
+
+    margin-bottom:25px;
+
+}
+
+.history-section h4{
+
+    color:#4f46e5;
+
+    margin-bottom:10px;
+
+    font-size:20px;
+
+}
+
+.history-section p{
+
+    color:#444;
+
+    line-height:1.7;
+
+    white-space:pre-line;
+
+}
+
+/* ==========================================
+   Buttons
+========================================== */
+
+.history-buttons{
+
+    margin-top:25px;
+
+    display:flex;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+}
+
+.restore-btn{
+
+    background:#16a34a;
+
+    color:white;
+
+    border:none;
+
+    padding:14px 25px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.restore-btn:hover{
+
+    background:#15803d;
+
+    transform:translateY(-3px);
+
+}
+
+/* ==========================================
+   Empty History
+========================================== */
+
+.empty-history{
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+}
+
+.empty-history h2{
+
+    margin-bottom:15px;
+
+    color:#4f46e5;
+
+}
+
+.empty-history p{
+
+    color:#666;
+
+}
+
+/* ==========================================
+   Bottom Buttons
+========================================== */
+
+.bottom-buttons{
+
+    margin-top:40px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.bottom-buttons button{
+
+    padding:15px 30px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#4f46e5;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.bottom-buttons button:hover{
+
+    background:#4338ca;
+
+    transform:translateY(-3px);
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:768px){
+
+    .history-title h1{
+
+        font-size:32px;
+
+    }
+
+    .history-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:10px;
+
+    }
+
+    .history-card{
+
+        padding:20px;
+
+    }
+
+    .current-card{
+
+        padding:20px;
+
+    }
+
+}

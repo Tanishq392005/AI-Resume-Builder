@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ resume.full_name }} Resume</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/preview.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>AI Resume Builder</h1>
+
+    <nav>
+
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+        <a href="{{ url_for('create_resume') }}">Create Resume</a>
+
+        <a href="{{ url_for('logout') }}">Logout</a>
+
+    </nav>
+
+</header>
+
+<div class="resume-preview {{ resume.template }}">
+
+    <!-- ===========================
+            Resume Header
+    ============================ -->
+
+    <div class="resume-header">
+
+        {% if resume.profile_photo %}
+
+        <img
+            src="{{ url_for('static', filename='uploads/' + resume.profile_photo) }}"
+            class="profile-photo">
+
+        {% else %}
+
+        <img
+            src="{{ url_for('static', filename='images/default-profile.png') }}"
+            class="profile-photo">
+
+        {% endif %}
+
+        <h1>{{ resume.full_name }}</h1>
+
+        <div class="resume-version">
+
+    Current Version
+
+    <strong>
+
+        {{ resume.version }}
+
+    </strong>
+
+</div>
+
+        <p class="contact-info">
+
+            📧 {{ resume.email }}
+
+        </p>
+
+        <span class="template-badge">
+
+            {{ resume.template|capitalize }} Template
+
+        </span>
+
+    </div>
+
+    <!-- ===========================
+            Resume Body
+    ============================ -->
+
+    <section class="resume-section">
+
+        <h2>Professional Summary</h2>
+
+        <p>{{ resume.summary }}</p>
+
+    </section>
+
+    <section class="resume-section">
+
+        <h2>Education</h2>
+
+        <p>{{ resume.education }}</p>
+
+    </section>
+
+    <section class="resume-section">
+
+        <h2>Skills</h2>
+
+        <p>{{ resume.skills }}</p>
+
+    </section>
+
+    <section class="resume-section">
+
+        <h2>Projects</h2>
+
+        <p>{{ resume.projects }}</p>
+
+    </section>
+
+    <section class="resume-section">
+
+        <h2>Experience</h2>
+
+        <p>{{ resume.experience }}</p>
+
+    </section>
+
+    <!-- ===========================
+        Target Job Description
+    ============================ -->
+
+    {% if resume.job_description %}
+
+    <section class="resume-section">
+
+        <h2>💼 Target Job Description</h2>
+
+        <p>
+
+            {{ resume.job_description }}
+
+        </p>
+
+    </section>
+
+    {% endif %}
+
+    <!-- ===========================
+        AI Resume Analysis
+    ============================ -->
+
+    {% if resume.resume_score %}
+
+    <section class="ai-analysis">
+
+        <div class="score-card">
+
+            <h2>AI Resume Score</h2>
+
+            <div class="score-number">
+
+                {{ resume.resume_score }}%
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress"
+                    style="width: {{ resume.resume_score }}%;">
+                </div>
+
+            </div>
+
+            {% if resume.resume_score >= 90 %}
+
+                <p>🏆 Outstanding Resume</p>
+
+            {% elif resume.resume_score >= 80 %}
+
+                <p>⭐ Excellent ATS Compatible Resume</p>
+
+            {% elif resume.resume_score >= 60 %}
+
+                <p>👍 Good Resume - Some Improvements Needed</p>
+
+            {% else %}
+
+                <p>⚠ Needs Major Improvements</p>
+
+            {% endif %}
+
+        </div>
+
+        {% if resume.resume_strengths %}
+
+        <div class="analysis-box strengths">
+
+            <h2>💪 Strengths</h2>
+
+            <ul>
+
+                {% for item in resume.resume_strengths.split('\n') %}
+
+                    {% if item.strip() %}
+
+                    <li>{{ item }}</li>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        {% endif %}
+
+        {% if resume.resume_suggestions %}
+
+        <div class="analysis-box suggestions">
+
+            <h2>💡 Suggestions</h2>
+
+            <ul>
+
+                {% for item in resume.resume_suggestions.split('\n') %}
+
+                    {% if item.strip() %}
+
+                    <li>{{ item }}</li>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+    <!-- ===========================
+        AI Job Match Analysis
+    ============================ -->
+
+    {% if resume.match_score %}
+
+    <section class="job-match">
+
+        <h2>
+
+            🎯 AI Job Match Analysis
+
+        </h2>
+
+        <div class="score-card">
+
+            <div class="score-number">
+
+                {{ resume.match_score }}%
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress"
+                    style="width: {{ resume.match_score }}%;">
+                </div>
+
+            </div>
+
+            {% if resume.match_score >= 90 %}
+
+                <p>🏆 Excellent Match</p>
+
+            {% elif resume.match_score >= 75 %}
+
+                <p>⭐ Strong Candidate</p>
+
+            {% elif resume.match_score >= 60 %}
+
+                <p>👍 Average Match</p>
+
+            {% else %}
+
+                <p>⚠ Needs Improvement</p>
+
+            {% endif %}
+
+        </div>
+
+        <div class="match-grid">
+
+            <div class="match-box matched">
+
+                <h3>
+
+                    ✅ Matched Skills
+
+                </h3>
+
+                <ul>
+
+                    {% for skill in resume.matched_skills.split('\n') %}
+
+                        {% if skill.strip() %}
+
+                        <li>{{ skill }}</li>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+            <div class="match-box missing">
+
+                <h3>
+
+                    ❌ Missing Skills
+
+                </h3>
+
+                <ul>
+
+                    {% for skill in resume.missing_skills.split('\n') %}
+
+                        {% if skill.strip() %}
+
+                        <li>{{ skill }}</li>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="analysis-box">
+
+            <h2>
+
+                🤖 AI Recommendation
+
+            </h2>
+
+            {% if resume.match_score >= 85 %}
+
+                <p>
+
+                    Your resume is an excellent match for this job. Apply with confidence.
+
+                </p>
+
+            {% elif resume.match_score >= 70 %}
+
+                <p>
+
+                    Your resume matches well. Adding the missing skills will improve your chances.
+
+                </p>
+
+            {% else %}
+
+                <p>
+
+                    Your resume needs more improvements before applying for this role.
+
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- ===========================
+        AI ATS Analysis
+    =========================== -->
+
+{% if resume.ats_score %}
+
+<section class="ats-analysis">
+
+    <h2>🤖 ATS Resume Analysis</h2>
+
+    <div class="score-card">
+
+        <div class="score-number">
+
+            {{ resume.ats_score }}%
+
+        </div>
+
+        <div class="progress-bar">
+
+            <div
+                class="progress"
+                style="width: {{ resume.ats_score }}%;">
+            </div>
+
+        </div>
+
+        {% if resume.ats_score >= 90 %}
+
+            <p>🏆 Excellent ATS Resume</p>
+
+        {% elif resume.ats_score >= 75 %}
+
+            <p>⭐ Very ATS Friendly</p>
+
+        {% elif resume.ats_score >= 60 %}
+
+            <p>👍 ATS Compatible</p>
+
+        {% else %}
+
+            <p>⚠ ATS Needs Improvement</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="match-grid">
+
+        <div class="match-box matched">
+
+            <h3>✅ ATS Keywords Found</h3>
+
+            <ul>
+
+                {% for keyword in resume.ats_keywords.split(',') %}
+
+                    {% if keyword.strip() %}
+
+                    <li>{{ keyword.strip() }}</li>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+
+        <div class="match-box missing">
+
+            <h3>❌ Missing ATS Keywords</h3>
+
+            <ul>
+
+                {% for keyword in resume.ats_missing_keywords.split(',') %}
+
+                    {% if keyword.strip() %}
+
+                    <li>{{ keyword.strip() }}</li>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <div class="analysis-box suggestions">
+
+        <h2>💡 ATS Suggestions</h2>
+
+        <ul>
+
+            {% for item in resume.ats_suggestions.split('\n') %}
+
+                {% if item.strip() %}
+
+                <li>{{ item }}</li>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% if resume.cover_letter %}
+
+<section class="cover-letter">
+
+<h2>AI Cover Letter</h2>
+
+<pre>
+
+{{ resume.cover_letter }}
+
+</pre>
+
+</section>
+
+{% endif %}
+
+
+    <!-- ===========================
+            Action Buttons
+    ============================ -->
+
+    <div class="resume-actions">
+
+        <a href="{{ url_for('download_pdf', id=resume.id) }}">
+
+            <button type="button">
+
+                📄 Download PDF
+
+            </button>
+
+        </a>
+
+        <a href="{{ url_for('edit_resume', id=resume.id) }}">
+
+            <button type="button">
+
+                ✏ Edit Resume
+
+            </button>
+
+        </a>
+
+        <a href="{{ url_for('dashboard') }}">
+
+            <button type="button">
+
+                📊 Dashboard
+
+            </button>
+
+        </a>
+
+        <a href="{{ url_for('create_resume') }}">
+
+            <button type="button">
+
+                ➕ Create Resume
+
+            </button>
+
+        </a>
+
+        <a href="{{ url_for('interview', id=resume.id) }}">
+    <button type="button">
+        🎤 AI Interview Prep
+    </button>
+</a>
+<a href="{{ url_for('career_chat_page', id=resume.id) }}">
+
+            <button>
+
+                🤖 AI Career Assistant
+
+            </button>
+
+        </a>
+
+        <a href="{{ url_for('portfolio', id=resume.id) }}">
+
+            <button>
+
+                🌐 Portfolio Website
+
+            </button>
+
+        </a>
+
+        <a href="{{ url_for('analytics', id=resume.id) }}">
+            <button>
+
+                📈 Analytics
+                
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,460 @@
+/* =====================================
+   AI Resume Builder
+   Edit Resume Page
+===================================== */
+
+/* ---------- Body ---------- */
+
+body{
+
+    margin:0;
+
+    padding:0;
+
+    font-family:Arial,Helvetica,sans-serif;
+
+    background:#f4f7fc;
+
+}
+
+/* ---------- Header ---------- */
+
+header{
+
+    background:linear-gradient(135deg,#667eea,#764ba2);
+
+    color:white;
+
+    padding:18px 40px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+
+}
+
+header h1{
+
+    margin:0;
+
+    font-size:28px;
+
+}
+
+header nav{
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+header nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+header nav a:hover{
+
+    opacity:.8;
+
+}
+
+/* ---------- Main Form ---------- */
+
+.resume-form{
+
+    width:90%;
+
+    max-width:950px;
+
+    margin:40px auto;
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:40px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.10);
+
+}
+
+.resume-form h2{
+
+    text-align:center;
+
+    font-size:34px;
+
+    color:#333;
+
+    margin-bottom:10px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#777;
+
+    margin-bottom:35px;
+
+}
+
+/* ---------- Sections ---------- */
+
+.form-section{
+
+    background:#fafbff;
+
+    border-radius:15px;
+
+    padding:25px;
+
+    margin-bottom:30px;
+
+    border:1px solid #ececec;
+
+}
+
+.form-section h3{
+
+    margin-top:0;
+
+    color:#667eea;
+
+    border-left:5px solid #667eea;
+
+    padding-left:10px;
+
+}
+
+/* ---------- Labels ---------- */
+
+label{
+
+    display:block;
+
+    margin-top:15px;
+
+    margin-bottom:8px;
+
+    font-weight:bold;
+
+    color:#444;
+
+}
+
+/* ---------- Inputs ---------- */
+
+input[type=text],
+input[type=email],
+textarea,
+select{
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    border:1px solid #ccc;
+
+    font-size:15px;
+
+    box-sizing:border-box;
+
+    transition:.3s;
+
+}
+
+textarea{
+
+    resize:vertical;
+
+    min-height:120px;
+
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+    outline:none;
+
+    border-color:#667eea;
+
+    box-shadow:0 0 10px rgba(102,126,234,.2);
+
+}
+/* =====================================
+   Profile Photo
+===================================== */
+
+.profile-preview{
+
+    width:170px;
+
+    height:170px;
+
+    display:block;
+
+    margin:20px auto;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:5px solid #667eea;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+    transition:.3s;
+
+}
+
+.profile-preview:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* =====================================
+   File Upload
+===================================== */
+
+input[type=file]{
+
+    width:100%;
+
+    padding:12px;
+
+    border:2px dashed #667eea;
+
+    border-radius:12px;
+
+    background:#f8f9ff;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    margin-top:10px;
+
+}
+
+input[type=file]:hover{
+
+    background:#eef2ff;
+
+    border-color:#4f66d0;
+
+}
+
+/* =====================================
+   AI Note & Hint Box
+===================================== */
+
+.ai-note,
+.hint{
+
+    background:#eef3ff;
+
+    border-left:5px solid #667eea;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    color:#444;
+
+    line-height:1.6;
+
+    margin-bottom:20px;
+
+}
+
+/* =====================================
+   Save Changes Button
+===================================== */
+
+.generate-btn{
+
+    width:100%;
+
+    margin-top:20px;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(135deg,#667eea,#764ba2);
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    letter-spacing:.5px;
+
+}
+
+.generate-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 30px rgba(102,126,234,.35);
+
+}
+
+.generate-btn:active{
+
+    transform:scale(.98);
+
+}
+
+/* =====================================
+   Section Animation
+===================================== */
+
+.form-section{
+
+    animation:fadeUp .6s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =====================================
+   Smooth Fade
+===================================== */
+
+.resume-form{
+
+    animation:fadePage .8s ease;
+
+}
+
+@keyframes fadePage{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+/* =====================================
+   Responsive Design
+===================================== */
+
+@media(max-width:900px){
+
+    header{
+
+        flex-direction:column;
+
+        gap:15px;
+
+        text-align:center;
+
+    }
+
+    header nav{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+    }
+
+    .resume-form{
+
+        width:95%;
+
+        padding:25px;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .resume-form h2{
+
+        font-size:28px;
+
+    }
+
+    .profile-preview{
+
+        width:120px;
+
+        height:120px;
+
+    }
+
+    input[type=text],
+    input[type=email],
+    textarea,
+    select{
+
+        font-size:14px;
+
+        padding:12px;
+
+    }
+
+    .generate-btn{
+
+        font-size:18px;
+
+        padding:15px;
+
+    }
+
+}

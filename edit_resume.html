@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Edit Resume</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/edit_resume.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>AI Resume Builder</h1>
+
+<nav>
+
+<a href="{{ url_for('dashboard') }}">
+Dashboard
+</a>
+
+<a href="{{ url_for('create_resume') }}">
+Create Resume
+</a>
+
+<a href="{{ url_for('logout') }}">
+Logout
+</a>
+
+</nav>
+
+</header>
+
+<div class="resume-form">
+
+<h2>Edit Your Resume</h2>
+
+<p class="subtitle">
+
+Update your information and regenerate your AI Resume.
+
+</p>
+
+<form method="POST"
+action="{{ url_for('edit_resume', id=resume.id) }}"
+enctype="multipart/form-data">
+
+<!-- ========================= -->
+<!-- Profile Photo -->
+<!-- ========================= -->
+
+<div class="form-section">
+
+<h3>Profile Photo</h3>
+
+{% if resume.profile_photo %}
+
+<img
+class="profile-preview"
+src="{{ url_for('static', filename='uploads/' + resume.profile_photo) }}">
+
+{% else %}
+
+<img
+class="profile-preview"
+src="{{ url_for('static', filename='images/default-profile.png') }}">
+
+{% endif %}
+
+<label>
+
+Upload New Photo
+
+</label>
+
+<input
+type="file"
+name="profile_photo"
+accept="image/*">
+
+</div>
+
+<!-- ========================= -->
+<!-- Personal Information -->
+<!-- ========================= -->
+
+<div class="form-section">
+
+<h3>Personal Information</h3>
+
+<label>
+
+Full Name
+
+</label>
+
+<input
+type="text"
+name="name"
+value="{{ resume.full_name }}"
+required>
+
+<label>
+
+Email
+
+</label>
+
+<input
+type="email"
+name="email"
+value="{{ resume.email }}"
+required>
+
+</div>
+
+<!-- ========================= -->
+<!-- Professional Summary -->
+<!-- ========================= -->
+
+<div class="form-section">
+
+<h3>Professional Summary</h3>
+
+<div class="ai-note">
+
+Your summary will be improved by AI after saving.
+
+</div>
+
+<textarea
+name="summary"
+required>{{ resume.summary }}</textarea>
+
+</div>
+
+<!-- ========================= -->
+<!-- Education -->
+<!-- ========================= -->
+
+<div class="form-section">
+
+<h3>Education</h3>
+
+<textarea
+name="education">{{ resume.education }}</textarea>
+
+</div>
+
+<!-- ========================= -->
+<!-- Skills -->
+<!-- ========================= -->
+
+<div class="form-section">
+
+<h3>Skills</h3>
+
+<textarea
+name="skills">{{ resume.skills }}</textarea>
+
+</div>
+
+<!-- ========================= -->
+<!-- Projects -->
+<!-- ========================= -->
+
+<div class="form-section">
+
+<h3>Projects</h3>
+
+<textarea
+name="projects">{{ resume.projects }}</textarea>
+
+</div>
+
+<!-- ========================= -->
+<!-- Experience -->
+<!-- ========================= -->
+
+<div class="form-section">
+
+<h3>Experience</h3>
+
+<textarea
+name="experience">{{ resume.experience }}</textarea>
+
+</div>
+
+<!-- ========================= -->
+<!-- Job Description -->
+<!-- ========================= -->
+
+<div class="form-section">
+
+<h3>Target Job Description</h3>
+
+<p class="hint">
+
+Paste the job description here to compare your resume with the role.
+
+</p>
+
+<textarea
+name="job_description"
+placeholder="Paste Job Description Here...">{{ resume.job_description }}</textarea>
+
+</div>
+
+<!-- ========================= -->
+<!-- Resume Template -->
+<!-- ========================= -->
+
+<div class="form-section">
+
+<h3>Select Resume Template</h3>
+
+<select
+name="template"
+required>
+
+<option
+value="modern"
+{% if resume.template=="modern" %}
+selected
+{% endif %}>
+Modern
+</option>
+
+<option
+value="professional"
+{% if resume.template=="professional" %}
+selected
+{% endif %}>
+Professional
+</option>
+
+<option
+value="minimal"
+{% if resume.template=="minimal" %}
+selected
+{% endif %}>
+Minimal
+</option>
+
+</select>
+
+</div>
+
+<button
+type="submit"
+class="generate-btn">
+
+💾 Save Changes
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

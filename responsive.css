@@ -1,0 +1,309 @@
+/* =====================================
+   AI Resume Builder
+   Responsive CSS
+===================================== */
+
+
+/* ---------- Tablets ---------- */
+
+
+@media(max-width:900px){
+
+
+    /* Header */
+
+
+    header {
+
+
+        padding:20px 25px;
+
+
+    }
+
+
+    header h1 {
+
+
+        font-size:24px;
+
+
+    }
+
+
+
+    header nav {
+
+
+        gap:15px;
+
+
+    }
+
+
+
+    header nav a {
+
+
+        font-size:14px;
+
+
+    }
+
+
+
+    /* Dashboard */
+
+
+    .dashboard-container {
+
+
+        width:95%;
+
+
+    }
+
+
+
+    .dashboard-tools {
+
+
+        flex-direction:column;
+
+
+    }
+
+
+
+    .dashboard-tools input,
+    .dashboard-tools select {
+
+
+        width:100%;
+
+
+    }
+
+
+
+    /* Resume Form */
+
+
+    .resume-form {
+
+
+        width:95%;
+
+
+    }
+
+
+
+}
+
+
+
+/* ---------- Mobile Phones ---------- */
+
+
+@media(max-width:600px){
+
+
+
+    /* Header */
+
+
+    header {
+
+
+        flex-direction:column;
+
+
+        gap:15px;
+
+
+        text-align:center;
+
+
+    }
+
+
+
+    header nav {
+
+
+        flex-direction:column;
+
+
+        gap:12px;
+
+
+    }
+
+
+
+
+    /* Auth Pages */
+
+
+    .form-container {
+
+
+        width:90%;
+
+
+        padding:25px;
+
+
+    }
+
+
+
+    .form-container h2 {
+
+
+        font-size:25px;
+
+
+    }
+
+
+
+
+    /* Dashboard */
+
+
+    .dashboard-container > h2 {
+
+
+        font-size:24px;
+
+
+    }
+
+
+
+    .resume-count {
+
+
+        width:100%;
+
+
+    }
+
+
+
+
+    .resume-grid {
+
+
+        grid-template-columns:1fr;
+
+
+    }
+
+
+
+
+    .card-buttons {
+
+
+        flex-direction:column;
+
+
+    }
+
+
+
+    .card-buttons button {
+
+
+        width:100%;
+
+
+    }
+
+
+
+
+    /* Create Resume */
+
+
+    .resume-form {
+
+
+        padding:25px;
+
+
+    }
+
+
+
+    .resume-form h2 {
+
+
+        font-size:26px;
+
+
+    }
+
+
+
+    .template-options {
+
+
+        grid-template-columns:1fr;
+
+
+    }
+
+
+
+
+    /* Preview */
+
+
+    .resume-preview {
+
+
+        width:95%;
+
+
+        margin:20px auto;
+
+
+    }
+
+
+
+    .resume-header h1 {
+
+
+        font-size:25px;
+
+
+    }
+
+
+
+    .resume-section h2 {
+
+
+        font-size:20px;
+
+
+    }
+
+
+
+
+    .score-number {
+
+
+        font-size:40px;
+
+
+    }
+
+
+}

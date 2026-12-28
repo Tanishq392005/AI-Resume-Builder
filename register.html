@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Register - AI Resume Builder</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="stylesheet" href="/static/css/auth.css">
+<link rel="stylesheet" href="/static/css/responsive.css">
+</head>
+
+
+<body>
+
+
+<div class="form-container">
+
+
+<h2>Create Account</h2>
+
+
+
+<form method="POST" action="/register">
+
+
+<label>Name</label>
+
+<input 
+type="text"
+name="name"
+placeholder="Your Name"
+required>
+
+
+
+<label>Email</label>
+
+<input 
+type="email"
+name="email"
+placeholder="Email"
+required>
+
+
+
+<label>Password</label>
+
+<input 
+type="password"
+name="password"
+placeholder="Password"
+required>
+
+
+
+<button type="submit">
+Register
+</button>
+
+
+</form>
+
+
+<p>
+
+Already have an account?
+
+<a href="/login">
+Login
+</a>
+
+</p>
+
+
+</div>
+
+
+</body>
+
+</html>

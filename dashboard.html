@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | AI Resume Builder</title>
+
+
+    <!-- Main CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+
+    <!-- Dashboard CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+
+    <!-- Responsive CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/responsive.css') }}">
+
+
+</head>
+
+
+<body>
+
+
+<!-- ==============================
+        Header Navigation
+================================ -->
+
+
+<header class="dashboard-header">
+
+
+    <div class="logo">
+
+        <h1>
+            AI Resume Builder
+        </h1>
+
+    </div>
+
+
+
+    <nav>
+
+
+        <a href="{{ url_for('dashboard') }}">
+
+            Dashboard
+
+        </a>
+
+
+
+        <a href="{{ url_for('create_resume') }}">
+
+            Create Resume
+
+        </a>
+
+
+
+        <a href="{{ url_for('logout') }}">
+
+            Logout
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+
+
+<!-- ==============================
+        Dashboard Main Container
+================================ -->
+
+
+<div class="dashboard-container">
+
+
+
+
+
+<!-- ==============================
+        Welcome Section
+================================ -->
+
+
+<section class="dashboard-title">
+
+
+    <h2>
+
+        Welcome,
+        {{ current_user.name }}
+        👋
+
+    </h2>
+
+
+
+    <p>
+
+        Manage your AI-generated resumes,
+        improve your profile and track your resume progress.
+
+    </p>
+
+
+
+</section>
+
+
+
+
+
+
+
+<!-- ==============================
+        Dashboard Statistics
+================================ -->
+
+
+<section class="dashboard-stats">
+
+
+
+    <div class="stat-card">
+
+
+        <div class="stat-icon">
+
+            📄
+
+        </div>
+
+
+
+        <div>
+
+
+            <h3>
+
+                {{ resumes|length }}
+
+            </h3>
+
+
+
+            <p>
+
+                Total Resumes
+
+            </p>
+
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <div class="stat-card">
+
+
+        <div class="stat-icon">
+
+            🤖
+
+        </div>
+
+
+
+        <div>
+
+
+            <h3>
+
+                AI
+
+            </h3>
+
+
+
+            <p>
+
+                Resume Enhancement
+
+            </p>
+
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+    <div class="stat-card">
+
+
+        <div class="stat-icon">
+
+            📊
+
+        </div>
+
+
+
+        <div>
+
+
+            <h3>
+
+                ATS
+
+            </h3>
+
+
+
+            <p>
+
+                Resume Analysis
+
+            </p>
+
+
+
+        </div>
+
+
+    </div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- ==============================
+        Search And Filter
+================================ -->
+
+
+<section class="dashboard-tools">
+
+
+
+    <input type="text"
+           id="searchResume"
+           placeholder="🔍 Search Resume...">
+
+
+
+
+
+    <select id="filterTemplate">
+
+
+        <option value="all">
+
+            All Templates
+
+        </option>
+
+
+
+        <option value="modern">
+
+            Modern
+
+        </option>
+
+
+
+        <option value="professional">
+
+            Professional
+
+        </option>
+
+
+
+        <option value="minimal">
+
+            Minimal
+
+        </option>
+
+
+    </select>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- ==============================
+        Resume Section
+================================ -->
+
+
+<section class="resume-section">
+
+
+
+<div class="section-header">
+
+
+    <h2>
+
+        My Resumes
+
+    </h2>
+
+
+
+    <a href="{{ url_for('create_resume') }}"
+       class="create-btn">
+
+        + Create Resume
+
+    </a>
+
+
+
+</div>
+
+
+
+
+
+<div class="resume-grid">
+
+
+
+{% if resumes %}
+
+
+
+{% for resume in resumes %}
+
+
+
+
+<div class="resume-card">
+
+
+
+    <!-- Profile Section -->
+
+
+    <div class="resume-card-header">
+
+
+
+        {% if resume.profile_photo %}
+
+
+        <img src="{{ url_for('static',
+        filename='uploads/' + resume.profile_photo) }}"
+        class="profile-photo"
+        alt="Profile Photo">
+
+
+
+        {% else %}
+
+
+
+        <div class="default-photo">
+
+            👤
+
+        </div>
+
+
+
+        {% endif %}
+
+
+
+
+
+        <div class="resume-info">
+
+
+            <h3>
+
+                {{ resume.full_name }}
+
+            </h3>
+
+
+
+            <p>
+
+                {{ resume.email }}
+
+            </p>
+
+
+
+            {% if resume.template %}
+
+            <span class="template-badge">
+
+                {{ resume.template|capitalize }}
+
+            </span>
+
+            {% endif %}
+
+
+
+        </div>
+
+
+
+    </div>
+
+<!-- ==============================
+        Resume Details
+================================ -->
+
+
+<div class="resume-details">
+
+
+
+    {% if resume.skills %}
+
+    <p>
+
+        <strong>
+            Skills:
+        </strong>
+
+
+        {{ resume.skills[:80] }}
+
+        {% if resume.skills|length > 80 %}
+
+            ...
+
+        {% endif %}
+
+
+    </p>
+
+
+    {% endif %}
+
+
+
+
+
+    {% if resume.experience %}
+
+    <p>
+
+        <strong>
+            Experience:
+        </strong>
+
+
+        {{ resume.experience[:80] }}
+
+        {% if resume.experience|length > 80 %}
+
+            ...
+
+        {% endif %}
+
+
+    </p>
+
+
+    {% endif %}
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ==============================
+        Resume Actions
+================================ -->
+
+
+<div class="resume-actions">
+
+
+
+    <a href="{{ url_for('preview', id=resume.id) }}"
+       class="btn preview-btn">
+
+        Preview
+
+    </a>
+
+
+
+
+
+    <a href="{{ url_for('edit_resume', id=resume.id) }}"
+       class="btn edit-btn">
+
+        Edit
+
+    </a>
+
+
+
+
+
+    <a href="{{ url_for('download_pdf', id=resume.id) }}"
+       class="btn download-btn">
+
+        Download
+
+    </a>
+    
+    
+    
+    <a href="{{ url_for('delete_resume', id=resume.id) }}"
+       class="btn delete-btn"
+       onclick="return confirm('Delete this resume?');">
+
+
+        Delete
+
+
+    </a>
+    
+    <a href="{{ url_for('interview', id=resume.id) }}">
+    <button type="button">
+        🎤 AI Interview Prep
+    </button>
+</a>
+
+
+
+<a href="{{ url_for('career_chat_page', id=resume.id) }}">
+
+            <button>
+
+                🤖 AI Career Assistant
+
+            </button>
+
+        </a>
+
+        <a href="{{ url_for('portfolio', id=resume.id) }}">
+
+             <button>
+
+        🌐 Portfolio Website
+
+    </button>
+        </a>
+
+        <a href="{{ url_for('history', id=resume.id) }}">
+            <button>
+
+                📚 History
+
+            </button>
+
+        </a>
+        <a href="{{ url_for('analytics', id=resume.id) }}">
+            <button>
+                
+                📈 Analytics
+            
+            </button>
+        </a>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+{% endfor %}
+
+
+
+{% else %}
+
+
+
+
+
+<!-- ==============================
+        Empty Resume State
+================================ -->
+
+
+<div class="empty-state">
+
+
+    <h3>
+
+        No Resume Created Yet
+
+    </h3>
+
+
+
+    <p>
+
+        Create your first AI-powered resume
+        and improve your job opportunities.
+
+    </p>
+
+
+
+    <a href="{{ url_for('create_resume') }}"
+       class="create-btn">
+
+        Create Resume
+
+    </a>
+
+
+</div>
+
+
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- ==============================
+        AI Assistant Section
+================================ -->
+
+
+<section class="ai-assistant-section">
+
+
+
+<div class="ai-card">
+
+
+    <div class="ai-icon">
+
+        🤖
+
+    </div>
+
+
+
+    <div class="ai-content">
+
+
+        <h2>
+
+            AI Resume Assistant
+
+        </h2>
+
+
+
+        <p>
+
+            Improve your resume summary,
+            skills and experience using AI suggestions.
+
+        </p>
+
+
+
+
+        <a href="{{ url_for('create_resume') }}"
+           class="ai-btn">
+
+
+            Improve Resume
+
+
+        </a>
+
+
+
+    </div>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- ==============================
+        Quick Actions
+================================ -->
+
+
+<section class="quick-actions">
+
+
+<h2>
+
+    Quick Actions
+
+</h2>
+
+
+
+
+<div class="quick-grid">
+
+
+
+
+
+<a href="{{ url_for('create_resume') }}"
+   class="quick-card">
+
+
+    <span>
+
+        ➕
+
+    </span>
+
+
+
+    <h3>
+
+        Create Resume
+
+    </h3>
+
+
+
+    <p>
+
+        Build a new professional resume.
+
+    </p>
+
+
+</a>
+
+
+
+
+
+
+
+<a href="{{ url_for('dashboard') }}"
+   class="quick-card">
+
+
+    <span>
+
+        📂
+
+    </span>
+
+
+
+    <h3>
+
+        Manage Resume
+
+    </h3>
+
+
+
+    <p>
+
+        View and edit your resumes.
+
+    </p>
+
+
+</a>
+
+
+
+
+
+
+
+
+<a href="#"
+   class="quick-card">
+
+
+    <span>
+
+        📈
+
+    </span>
+
+
+
+    <h3>
+
+        Resume Analytics
+
+    </h3>
+
+
+
+    <p>
+
+        Check ATS score and improvements.
+
+    </p>
+
+
+</a>
+
+
+
+
+
+
+
+
+<a href="#"
+   class="quick-card">
+
+
+    <span>
+
+        ⚙️
+
+    </span>
+
+
+
+    <h3>
+
+        Profile Settings
+
+    </h3>
+
+
+
+    <p>
+
+        Update your account information.
+
+    </p>
+
+
+</a>
+
+
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- ==============================
+        Recent Activity
+================================ -->
+
+
+<section class="activity-section">
+
+
+<h2>
+
+    Recent Activity
+
+</h2>
+
+
+
+
+
+<div class="activity-box">
+
+
+
+{% if resumes %}
+
+
+
+
+<div class="activity-item">
+
+
+    <span>
+
+        📝
+
+    </span>
+
+
+
+    <p>
+
+        You created
+
+        <strong>
+
+            {{ resumes|length }}
+
+        </strong>
+
+        resume(s) in your account.
+
+    </p>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="activity-item">
+
+
+    <span>
+
+        🤖
+
+    </span>
+
+
+
+    <p>
+
+        AI resume enhancement is available.
+
+    </p>
+
+
+
+</div>
+
+
+
+
+
+{% else %}
+
+
+
+
+
+<div class="activity-item">
+
+
+    <span>
+
+        🚀
+
+    </span>
+
+
+
+    <p>
+
+        Start creating your first AI-powered resume.
+
+    </p>
+
+
+
+</div>
+
+
+
+
+
+{% endif %}
+
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+<!-- ==============================
+        JavaScript
+================================ -->
+
+
+<script src="{{ url_for('static',
+filename='js/script.js') }}">
+</script>
+
+
+
+
+</body>
+
+</html>

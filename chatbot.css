@@ -1,0 +1,275 @@
+/* ===============================
+   AI Career Assistant
+================================== */
+
+body{
+
+    background:#f4f7fc;
+
+    font-family:Arial,Helvetica,sans-serif;
+
+}
+
+.chat-container{
+
+    width:90%;
+
+    max-width:900px;
+
+    margin:40px auto;
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    padding:35px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.10);
+
+}
+
+.chat-header{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+.chat-header h2{
+
+    color:#4f46e5;
+
+    font-size:34px;
+
+    margin-bottom:10px;
+
+}
+
+.chat-header p{
+
+    color:#666;
+
+    line-height:1.7;
+
+}
+
+.resume-info{
+
+    background:#eef2ff;
+
+    padding:20px;
+
+    border-left:6px solid #4f46e5;
+
+    border-radius:12px;
+
+    margin-bottom:30px;
+
+}
+
+.resume-info h3{
+
+    margin-bottom:8px;
+
+    color:#222;
+
+}
+
+.resume-info p{
+
+    color:#666;
+
+}
+
+label{
+
+    display:block;
+
+    font-weight:bold;
+
+    margin-bottom:10px;
+
+    color:#333;
+
+}
+
+textarea{
+
+    width:100%;
+
+    min-height:170px;
+
+    padding:18px;
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+
+    resize:vertical;
+
+    font-size:16px;
+
+    margin-bottom:25px;
+
+    transition:.3s;
+
+}
+
+textarea:focus{
+
+    outline:none;
+
+    border-color:#4f46e5;
+
+    box-shadow:0 0 12px rgba(79,70,229,.25);
+
+}
+
+button{
+
+    background:#4f46e5;
+
+    color:white;
+
+    border:none;
+
+    padding:15px 28px;
+
+    border-radius:10px;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:#4338ca;
+
+    transform:translateY(-3px);
+
+}
+
+.answer-box{
+
+    margin-top:35px;
+
+    background:#f9fafb;
+
+    border-left:6px solid #10b981;
+
+    padding:25px;
+
+    border-radius:12px;
+
+}
+
+.answer-box h3{
+
+    color:#059669;
+
+    margin-bottom:18px;
+
+}
+
+.answer{
+
+    line-height:1.9;
+
+    color:#333;
+
+}
+
+.tips-box{
+
+    margin-top:35px;
+
+    background:#fff8e8;
+
+    border-left:6px solid orange;
+
+    padding:25px;
+
+    border-radius:12px;
+
+}
+
+.tips-box h3{
+
+    color:#c27803;
+
+    margin-bottom:15px;
+
+}
+
+.tips-box ul{
+
+    padding-left:20px;
+
+}
+
+.tips-box li{
+
+    margin-bottom:10px;
+
+}
+
+.buttons{
+
+    margin-top:35px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.buttons button{
+
+    min-width:180px;
+
+}
+
+@media(max-width:768px){
+
+    .chat-container{
+
+        width:95%;
+
+        padding:20px;
+
+    }
+
+    .chat-header h2{
+
+        font-size:28px;
+
+    }
+
+    textarea{
+
+        min-height:150px;
+
+    }
+
+    .buttons{
+
+        flex-direction:column;
+
+    }
+
+    .buttons button{
+
+        width:100%;
+
+    }
+
+}

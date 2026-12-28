@@ -1,0 +1,276 @@
+/* =================================
+   AI Resume Builder
+   Login & Register CSS
+================================= */
+
+
+/* ---------- Page Background ---------- */
+
+
+body {
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+}
+
+
+
+/* ---------- Form Container ---------- */
+
+
+.form-container {
+
+
+    width:100%;
+
+    max-width:420px;
+
+    background:white;
+
+    padding:40px;
+
+
+    border-radius:18px;
+
+
+    box-shadow:
+
+    0 15px 35px rgba(0,0,0,0.2);
+
+
+    animation:showForm 0.5s ease;
+
+
+}
+
+
+
+/* ---------- Heading ---------- */
+
+
+.form-container h2 {
+
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    font-size:30px;
+
+    color:#333;
+
+
+}
+
+
+
+/* ---------- Labels ---------- */
+
+
+.form-container label {
+
+
+    display:block;
+
+    margin-bottom:8px;
+
+
+    font-weight:600;
+
+
+    color:#444;
+
+
+}
+
+
+
+/* ---------- Inputs ---------- */
+
+
+.form-container input {
+
+
+    width:100%;
+
+
+    padding:13px;
+
+
+    margin-bottom:20px;
+
+
+    border:1px solid #ddd;
+
+
+    border-radius:8px;
+
+
+    font-size:15px;
+
+
+    outline:none;
+
+
+    transition:0.3s;
+
+
+}
+
+
+
+.form-container input:focus {
+
+
+    border-color:#667eea;
+
+
+    box-shadow:
+
+    0 0 8px rgba(102,126,234,0.3);
+
+
+}
+
+
+
+/* ---------- Button ---------- */
+
+
+.form-container button {
+
+
+    width:100%;
+
+
+    padding:13px;
+
+
+    border:none;
+
+
+    border-radius:8px;
+
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+
+    color:white;
+
+
+    font-size:17px;
+
+
+    font-weight:600;
+
+
+    cursor:pointer;
+
+
+    transition:0.3s;
+
+
+}
+
+
+
+.form-container button:hover {
+
+
+    transform:translateY(-2px);
+
+
+    box-shadow:
+
+    0 8px 20px rgba(102,126,234,0.4);
+
+
+}
+
+
+
+/* ---------- Bottom Text ---------- */
+
+
+.form-container p {
+
+
+    text-align:center;
+
+
+    margin-top:25px;
+
+
+    color:#666;
+
+
+}
+
+
+
+.form-container a {
+
+
+    color:#667eea;
+
+
+    font-weight:600;
+
+
+}
+
+
+
+.form-container a:hover {
+
+
+    text-decoration:underline;
+
+
+}
+
+
+
+/* ---------- Animation ---------- */
+
+
+@keyframes showForm {
+
+
+    from {
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+
+    to {
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}

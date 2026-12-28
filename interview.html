@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Interview Preparation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/interview.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>AI Resume Builder</h1>
+
+    <nav>
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('preview', id=resume.id) }}">
+            Resume
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </nav>
+
+</header>
+
+<div class="container">
+
+    <div class="page-title">
+
+        <h1>🎤 AI Interview Preparation</h1>
+
+        <p>
+
+            Practice interview questions generated from your resume and target job description.
+
+        </p>
+
+    </div>
+
+    <div class="candidate-card">
+
+        <h2>{{ resume.full_name }}</h2>
+
+        <p>{{ resume.email }}</p>
+
+    </div>
+
+    {% if interview and interview.questions %}
+
+        {% set questions = interview.questions.split('||') %}
+        {% set answers = interview.answers.split('||') %}
+
+        {% for i in range(questions|length) %}
+
+        <div class="question-card">
+
+            <div class="question-header">
+
+                <h2>
+
+                    Question {{ i + 1 }}
+
+                </h2>
+
+            </div>
+
+            <div class="question">
+
+                {{ questions[i] }}
+
+            </div>
+
+            <div class="answer">
+
+                <h3>Sample AI Answer</h3>
+
+                <p>
+
+                    {% if i < answers|length %}
+
+                        {{ answers[i] }}
+
+                    {% else %}
+
+                        Answer not available.
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+    <div class="empty-card">
+
+        <h2>No Interview Questions Generated</h2>
+
+        <p>
+
+            AI could not generate interview questions for this resume.
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+    <div class="buttons">
+
+        <a href="{{ url_for('preview', id=resume.id) }}">
+
+            <button>
+
+                ← Back to Resume
+
+            </button>
+
+        </a>
+
+        <a href="{{ url_for('dashboard') }}">
+
+            <button>
+
+                Dashboard
+
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

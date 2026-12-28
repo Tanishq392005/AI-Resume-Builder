@@ -1,0 +1,1434 @@
+/* =====================================
+   AI Resume Builder
+   Preview Page CSS
+   Part 1
+===================================== */
+
+
+/* ===========================
+   Main Resume Container
+=========================== */
+
+.resume-preview{
+
+    width:90%;
+
+    max-width:950px;
+
+    margin:40px auto;
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
+
+}
+
+
+
+/* ===========================
+   Resume Header
+=========================== */
+
+.resume-header{
+
+    text-align:center;
+
+    padding:45px 30px;
+
+    position:relative;
+
+}
+
+
+
+.resume-header h1{
+
+    font-size:40px;
+
+    color:#222;
+
+    margin-bottom:12px;
+
+    letter-spacing:1px;
+
+}
+
+
+
+.contact-info{
+
+    font-size:17px;
+
+    color:#666;
+
+    margin-bottom:18px;
+
+}
+
+
+
+/* ===========================
+   Template Badge
+=========================== */
+
+.template-badge{
+
+    display:inline-block;
+
+    padding:8px 18px;
+
+    border-radius:25px;
+
+    background:#667eea;
+
+    color:#fff;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    letter-spacing:.5px;
+
+}
+
+
+
+/* ===========================
+   Resume Body
+=========================== */
+
+.resume-section{
+
+    padding:25px 40px;
+
+    border-bottom:1px solid #ececec;
+
+}
+
+
+
+.resume-section:last-child{
+
+    border-bottom:none;
+
+}
+
+
+
+.resume-section h2{
+
+    font-size:24px;
+
+    color:#667eea;
+
+    margin-bottom:15px;
+
+    position:relative;
+
+    padding-bottom:8px;
+
+}
+
+
+
+.resume-section h2::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:0;
+
+    width:60px;
+
+    height:3px;
+
+    background:#667eea;
+
+    border-radius:5px;
+
+}
+
+
+
+.resume-section p{
+
+    color:#444;
+
+    line-height:1.8;
+
+    white-space:pre-line;
+
+    font-size:16px;
+
+}
+
+
+
+/* =====================================
+        MODERN TEMPLATE
+===================================== */
+
+.modern{
+
+    border-top:8px solid #667eea;
+
+}
+
+
+
+.modern .resume-header{
+
+    background:linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+}
+
+
+
+.modern .resume-header h1{
+
+    color:white;
+
+}
+
+
+
+.modern .contact-info{
+
+    color:#f5f5f5;
+
+}
+
+
+
+.modern .template-badge{
+
+    background:white;
+
+    color:#667eea;
+
+}
+
+
+
+.modern .resume-section h2{
+
+    color:#667eea;
+
+}
+
+
+
+.modern .resume-section h2::after{
+
+    background:#667eea;
+
+}
+
+
+
+/* =====================================
+      PROFESSIONAL TEMPLATE
+===================================== */
+
+.professional{
+
+    border-left:8px solid #222;
+
+}
+
+
+
+.professional .resume-header{
+
+    background:#222;
+
+    text-align:left;
+
+    padding:45px;
+
+}
+
+
+
+.professional .resume-header h1{
+
+    color:white;
+
+}
+
+
+
+.professional .contact-info{
+
+    color:#ddd;
+
+}
+
+
+
+.professional .template-badge{
+
+    background:#444;
+
+    color:white;
+
+}
+
+
+
+.professional .resume-section h2{
+
+    color:#222;
+
+    border-left:5px solid #222;
+
+    padding-left:12px;
+
+}
+
+
+
+.professional .resume-section h2::after{
+
+    display:none;
+
+}
+
+
+
+/* =====================================
+        MINIMAL TEMPLATE
+===================================== */
+
+.minimal{
+
+    border:1px solid #ddd;
+
+    box-shadow:none;
+
+}
+
+
+
+.minimal .resume-header{
+
+    background:white;
+
+    text-align:left;
+
+    border-bottom:2px solid #ddd;
+
+}
+
+
+
+.minimal .resume-header h1{
+
+    color:#333;
+
+}
+
+
+
+.minimal .contact-info{
+
+    color:#777;
+
+}
+
+
+
+.minimal .template-badge{
+
+    background:#f2f2f2;
+
+    color:#444;
+
+}
+
+
+
+.minimal .resume-section h2{
+
+    color:#555;
+
+    font-weight:600;
+
+}
+
+
+
+.minimal .resume-section h2::after{
+
+    background:#555;
+
+}
+
+
+
+/* =====================================
+        Smooth Animation
+===================================== */
+
+.resume-preview{
+
+    animation:fadeIn .5s ease;
+
+}
+
+
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+/* =====================================
+        AI ANALYSIS SECTION
+===================================== */
+
+.ai-analysis{
+
+    padding:40px;
+
+    background:#fafbff;
+
+    border-top:2px solid #ececec;
+
+}
+
+.ai-analysis h2{
+
+    margin-bottom:15px;
+
+}
+
+
+
+/* =====================================
+        SCORE CARD
+===================================== */
+
+.score-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    margin-bottom:30px;
+
+}
+
+.score-card h2{
+
+    color:#333;
+
+    margin-bottom:15px;
+
+}
+
+.score-number{
+
+    font-size:60px;
+
+    font-weight:700;
+
+    color:#667eea;
+
+    margin:20px 0;
+
+}
+
+
+
+/* =====================================
+        PROGRESS BAR
+===================================== */
+
+.progress-bar{
+
+    width:100%;
+
+    height:18px;
+
+    background:#e5e5e5;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    margin:20px 0;
+
+}
+
+.progress{
+
+    height:100%;
+
+    border-radius:30px;
+
+    background:linear-gradient(
+        90deg,
+        #667eea,
+        #764ba2
+    );
+
+    transition:width .8s ease;
+
+}
+
+
+
+/* =====================================
+        ANALYSIS BOXES
+===================================== */
+
+.analysis-box{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:25px;
+
+    margin-top:25px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.07);
+
+}
+
+.analysis-box h2{
+
+    margin-bottom:15px;
+
+}
+
+.analysis-box ul{
+
+    padding-left:22px;
+
+}
+
+.analysis-box li{
+
+    margin-bottom:12px;
+
+    color:#444;
+
+    line-height:1.7;
+
+}
+
+
+
+/* Strengths */
+
+.strengths{
+
+    border-left:6px solid #27ae60;
+
+    background:#eefcf3;
+
+}
+
+
+
+/* Suggestions */
+
+.suggestions{
+
+    border-left:6px solid #f39c12;
+
+    background:#fff9ed;
+
+}
+
+
+
+/* =====================================
+        JOB MATCH ANALYSIS
+===================================== */
+
+.job-match{
+
+    margin:40px;
+
+    padding:30px;
+
+    border-radius:18px;
+
+    background:white;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.job-match h2{
+
+    margin-bottom:25px;
+
+    color:#333;
+
+}
+
+.match-score{
+
+    width:180px;
+
+    margin:0 auto 30px;
+
+    padding:18px;
+
+    text-align:center;
+
+    border-radius:50px;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #00b894,
+        #00cec9
+    );
+
+}
+
+.match-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+
+}
+
+.match-box{
+
+    background:#f8f9ff;
+
+    border-radius:15px;
+
+    padding:25px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.06);
+
+}
+
+.match-box h3{
+
+    margin-bottom:15px;
+
+    color:#444;
+
+}
+
+.match-box p{
+
+    white-space:pre-line;
+
+    line-height:1.7;
+
+}
+
+
+
+/* =====================================
+        ACTION BUTTONS
+===================================== */
+
+.resume-actions{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:18px;
+
+    padding:40px;
+
+}
+
+.resume-actions a{
+
+    text-decoration:none;
+
+}
+
+.resume-actions button{
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:15px 28px;
+
+    background:linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:0 10px 20px rgba(102,126,234,.25);
+
+}
+
+.resume-actions button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 15px 30px rgba(102,126,234,.35);
+
+}
+
+
+
+/* =====================================
+        SCROLLBAR
+===================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#667eea;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#f2f2f2;
+
+}
+
+
+
+/* =====================================
+        RESPONSIVE DESIGN
+===================================== */
+
+@media(max-width:900px){
+
+    .resume-preview{
+
+        width:95%;
+
+    }
+
+    .resume-section{
+
+        padding:22px;
+
+    }
+
+    .resume-actions{
+
+        padding:30px 20px;
+
+    }
+
+}
+
+@media(max-width:700px){
+
+    .resume-header{
+
+        padding:30px 20px;
+
+    }
+
+    .resume-header h1{
+
+        font-size:30px;
+
+    }
+
+    .contact-info{
+
+        font-size:15px;
+
+    }
+
+    .resume-section h2{
+
+        font-size:22px;
+
+    }
+
+    .score-number{
+
+        font-size:45px;
+
+    }
+
+    .match-score{
+
+        width:150px;
+
+        font-size:22px;
+
+    }
+
+    .resume-actions{
+
+        flex-direction:column;
+
+    }
+
+    .resume-actions button{
+
+        width:100%;
+
+    }
+
+}
+
+@media(max-width:500px){
+
+    .resume-preview{
+
+        width:98%;
+
+    }
+
+    .resume-header h1{
+
+        font-size:26px;
+
+    }
+
+    .resume-section{
+
+        padding:18px;
+
+    }
+
+    .analysis-box{
+
+        padding:18px;
+
+    }
+
+    .job-match{
+
+        margin:20px;
+
+        padding:20px;
+
+    }
+
+}
+/* =====================================================
+   PHASE 2 - PROFILE PHOTO
+===================================================== */
+
+.profile-photo{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+    display:block;
+    margin:0 auto 20px;
+    border:6px solid #ffffff;
+    box-shadow:0 12px 25px rgba(0,0,0,.18);
+}
+
+.no-photo{
+    width:150px;
+    height:150px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:60px;
+    background:#ececec;
+    color:#777;
+    border:5px solid #ffffff;
+}
+
+
+
+/* =====================================================
+   JOB DESCRIPTION
+===================================================== */
+
+.job-description{
+
+    margin:40px;
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+}
+
+.job-description h2{
+
+    color:#444;
+
+    margin-bottom:20px;
+
+}
+
+.job-description p{
+
+    white-space:pre-line;
+
+    line-height:1.8;
+
+    color:#555;
+
+}
+
+
+
+/* =====================================================
+   JOB MATCH
+===================================================== */
+
+.job-match{
+
+    margin:40px;
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    padding:35px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.job-match h2{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    color:#333;
+
+}
+
+
+
+/* =====================================================
+   MATCH SCORE CIRCLE
+===================================================== */
+
+.match-score{
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    margin:0 auto 35px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:36px;
+
+    font-weight:bold;
+
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #00b894,
+        #00cec9
+    );
+
+    box-shadow:0 15px 35px rgba(0,184,148,.3);
+
+}
+
+
+
+/* =====================================================
+   MATCH GRID
+===================================================== */
+
+.match-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+
+}
+
+
+
+/* =====================================================
+   MATCH BOXES
+===================================================== */
+
+.match-box{
+
+    border-radius:15px;
+
+    padding:25px;
+
+    background:#f8f9ff;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.match-box h3{
+
+    margin-bottom:18px;
+
+    color:#333;
+
+}
+
+.match-box p{
+
+    white-space:pre-line;
+
+    line-height:1.8;
+
+}
+
+
+
+/* =====================================================
+   MATCHED SKILLS
+===================================================== */
+
+.match-box.matched{
+
+    border-left:6px solid #00b894;
+
+    background:#eefdf8;
+
+}
+
+
+
+/* =====================================================
+   MISSING SKILLS
+===================================================== */
+
+.match-box.missing{
+
+    border-left:6px solid #ff7675;
+
+    background:#fff4f4;
+
+}
+
+
+
+/* =====================================================
+   MATCH TAGS
+===================================================== */
+
+.skill-tag{
+
+    display:inline-block;
+
+    padding:8px 14px;
+
+    margin:6px;
+
+    border-radius:20px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.skill-tag.green{
+
+    background:#d4f8e8;
+
+    color:#0b7d52;
+
+}
+
+.skill-tag.red{
+
+    background:#ffe4e4;
+
+    color:#c0392b;
+
+}
+
+
+
+/* =====================================================
+   HOVER EFFECT
+===================================================== */
+
+.match-box:hover{
+
+    transform:translateY(-5px);
+
+    transition:.3s;
+
+    box-shadow:0 15px 30px rgba(0,0,0,.12);
+
+}
+
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:768px){
+
+    .profile-photo{
+
+        width:120px;
+
+        height:120px;
+
+    }
+
+    .no-photo{
+
+        width:120px;
+
+        height:120px;
+
+        font-size:48px;
+
+    }
+
+    .job-description,
+
+    .job-match{
+
+        margin:20px;
+
+        padding:22px;
+
+    }
+
+    .match-score{
+
+        width:140px;
+
+        height:140px;
+
+        font-size:28px;
+
+    }
+
+}
+
+@media(max-width:500px){
+
+    .match-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .match-score{
+
+        width:120px;
+
+        height:120px;
+
+        font-size:24px;
+
+    }
+
+}
+/* =====================================================
+   PHASE 3 - ATS ANALYSIS
+===================================================== */
+
+.ats-analysis{
+
+    margin:40px;
+
+    padding:35px;
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.ats-analysis h2{
+
+    text-align:center;
+
+    color:#333;
+
+    margin-bottom:30px;
+
+}
+
+/* ATS Score */
+
+.ats-analysis .score-card{
+
+    background:#f8fbff;
+
+    border-radius:18px;
+
+    padding:35px;
+
+    margin-bottom:30px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.ats-analysis .score-number{
+
+    font-size:60px;
+
+    font-weight:700;
+
+    color:#2196f3;
+
+}
+
+.ats-analysis .progress{
+
+    background:linear-gradient(
+        90deg,
+        #2196f3,
+        #00bcd4
+    );
+
+}
+
+/* ATS Keyword Boxes */
+
+.ats-analysis .match-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+
+    margin-top:25px;
+
+}
+
+.ats-analysis .match-box{
+
+    background:#f8f9ff;
+
+    border-radius:15px;
+
+    padding:25px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.ats-analysis .match-box h3{
+
+    margin-bottom:18px;
+
+}
+
+.ats-analysis .match-box ul{
+
+    padding-left:22px;
+
+}
+
+.ats-analysis .match-box li{
+
+    margin-bottom:10px;
+
+    line-height:1.7;
+
+}
+
+/* Found Keywords */
+
+.ats-analysis .matched{
+
+    border-left:6px solid #27ae60;
+
+    background:#eefcf3;
+
+}
+
+/* Missing Keywords */
+
+.ats-analysis .missing{
+
+    border-left:6px solid #e74c3c;
+
+    background:#fff3f3;
+
+}
+
+/* Suggestions */
+
+.ats-analysis .analysis-box{
+
+    margin-top:30px;
+
+    border-left:6px solid #2196f3;
+
+    background:#eef7ff;
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .ats-analysis{
+
+        margin:20px;
+
+        padding:20px;
+
+    }
+
+    .ats-analysis .score-number{
+
+        font-size:45px;
+
+    }
+
+}
+
+@media(max-width:500px){
+
+    .ats-analysis .match-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+.cover-letter{
+
+    margin:40px;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:18px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.cover-letter h2{
+
+    color:#333;
+
+    margin-bottom:25px;
+
+}
+
+.cover-letter pre{
+
+    white-space:pre-wrap;
+
+    font-size:16px;
+
+    line-height:1.9;
+
+    font-family:inherit;
+
+}
+/* =====================================
+   Resume Version
+===================================== */
+
+.resume-version{
+
+    display:inline-block;
+
+    margin-top:12px;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    background:#eef2ff;
+
+    color:#4338ca;
+
+    font-weight:700;
+
+    font-size:15px;
+
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analytics</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/analytics.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>AI Resume Builder</h1>
+
+    <nav>
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('preview', id=resume.id) }}">
+            Resume
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </nav>
+
+</header>
+
+
+<div class="analytics-container">
+
+    <div class="page-title">
+
+        <h1>📊 AI Resume Analytics</h1>
+
+        <p>
+
+            Complete analysis of your resume performance.
+
+        </p>
+
+    </div>
+
+
+    <div class="candidate-card">
+
+        <h2>{{ resume.full_name }}</h2>
+
+        <p>{{ resume.email }}</p>
+
+    </div>
+
+
+
+    <div class="analytics-grid">
+
+        <div class="card">
+
+            <h3>Resume Score</h3>
+
+            <div class="circle blue">
+
+                {{ resume.resume_score }}%
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>ATS Score</h3>
+
+            <div class="circle green">
+
+                {{ resume.ats_score }}%
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Job Match</h3>
+
+            <div class="circle orange">
+
+                {{ resume.match_score }}%
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Profile Completion</h3>
+
+            <div class="circle purple">
+
+                {{ completion }}%
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="section">
+
+        <h2>💪 Resume Strengths</h2>
+
+        <ul>
+
+            {% for item in resume.resume_strengths.split('\n') %}
+
+                {% if item.strip() %}
+
+                <li>{{ item }}</li>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+
+
+    <div class="section">
+
+        <h2>⚠ AI Suggestions</h2>
+
+        <ul>
+
+            {% for item in resume.resume_suggestions.split('\n') %}
+
+                {% if item.strip() %}
+
+                <li>{{ item }}</li>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+
+
+    <div class="section">
+
+        <h2>🎯 ATS Keywords Found</h2>
+
+        <p>
+
+            {{ resume.ats_keywords }}
+
+        </p>
+
+    </div>
+
+
+
+    <div class="section">
+
+        <h2>❌ Missing Keywords</h2>
+
+        <p>
+
+            {{ resume.ats_missing_keywords }}
+
+        </p>
+
+    </div>
+
+
+
+    <div class="section">
+
+        <h2>🤖 ATS Suggestions</h2>
+
+        <p>
+
+            {{ resume.ats_suggestions }}
+
+        </p>
+
+    </div>
+
+
+
+    <div class="buttons">
+
+        <a href="{{ url_for('preview', id=resume.id) }}">
+
+            <button>
+
+                Resume Preview
+
+            </button>
+
+        </a>
+
+        <a href="{{ url_for('dashboard') }}">
+
+            <button>
+
+                Dashboard
+
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

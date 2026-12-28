@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Career Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/chatbot.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>AI Resume Builder</h1>
+
+    <nav>
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('preview', id=resume.id) }}">
+            Resume
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </nav>
+
+</header>
+
+<div class="chat-container">
+
+    <div class="chat-header">
+
+        <h2>🤖 AI Career Assistant</h2>
+
+        <p>
+
+            Ask questions about your resume, ATS score, interview preparation,
+            career growth, certifications, salary and more.
+
+        </p>
+
+    </div>
+
+    <div class="resume-info">
+
+        <h3>{{ resume.full_name }}</h3>
+
+        <p>{{ resume.email }}</p>
+
+    </div>
+
+    <form method="POST">
+
+        <label>
+
+            Ask Your Career Question
+
+        </label>
+
+        <textarea
+            name="question"
+            placeholder="Example:
+How can I improve my ATS score?
+What skills should I learn?
+How should I answer interview questions?
+Suggest certifications for me."
+            required>{{ question }}</textarea>
+
+        <button type="submit">
+
+            🚀 Ask AI
+
+        </button>
+
+    </form>
+
+    {% if answer %}
+
+    <div class="answer-box">
+
+        <h3>🤖 AI Response</h3>
+
+        <div class="answer">
+
+            {{ answer|replace('\n','<br>')|safe }}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <div class="tips-box">
+
+        <h3>💡 Example Questions</h3>
+
+        <ul>
+
+            <li>How can I improve my resume?</li>
+
+            <li>Why is my ATS score low?</li>
+
+            <li>Which certifications should I do?</li>
+
+            <li>Which projects should I add?</li>
+
+            <li>Suggest Python interview tips.</li>
+
+            <li>Am I ready for a Backend Developer role?</li>
+
+            <li>What salary can I expect?</li>
+
+            <li>Which companies should I apply to?</li>
+
+        </ul>
+
+    </div>
+
+    <div class="buttons">
+
+        <a href="{{ url_for('preview', id=resume.id) }}">
+
+            <button type="button">
+
+                ← Back to Resume
+
+            </button>
+
+        </a>
+
+        <a href="{{ url_for('dashboard') }}">
+
+            <button type="button">
+
+                Dashboard
+
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
